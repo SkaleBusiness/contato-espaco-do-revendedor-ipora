@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-boti-magenta: #D83292;
+  --color-boti-wine: #981B32;
+  --color-boti-plum: #59354E;
+  --color-boti-emerald: #00A878;
+  --color-boti-petrol: #006B63;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background-color: #120713;
+  }
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.04) rotate(2deg);
+  }
+  66% {
+    transform: translate3d(-2%, 2.5%, 0) scale(0.98) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes auroraDriftReverse {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes subtleSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.28;
+  }
+  42% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ringHalo {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.025);
+  }
+}
+
+.animate-aurora {
+  animation: auroraDrift 28s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDriftReverse 34s ease-in-out infinite;
+}
+
+.animate-sheen {
+  animation: subtleSheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-ring-halo {
+  animation: ringHalo 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-aurora-reverse,
+  .animate-sheen,
+  .animate-ring-halo {
+    animation: none !important;
+  }
+}
